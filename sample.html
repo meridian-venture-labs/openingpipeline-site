@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening Pipeline · sample issue</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trade newsletter for a busy vendor: who to call, why, and when
+   IDEA: a weekly market briefing whose spine is the opening pipeline, from permit to open door
+   PICTURE: four-stage pipeline strip with this week's counts and the vendor's best moment to call
+   COLOUR and TYPE: white, ink, ultramarine accent, one warm highlight for "call now"; Spectral heads, Inter body
+   LAYOUT: one column, wide tables that stack on phones, section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5d5a66,#a3a1b3);--acc:light-dark(#1d2bd8,#8f98ff);--hot:light-dark(#b43c00,#ffa36b);--line:light-dark(#e4e3ea,#262838);--soft:light-dark(#f4f4fb,#161828)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;font-size:14px;color:var(--mut)}
+.mast b{color:var(--ink)}
+.sample{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--mut);margin:0 0 18px}
+.lede{font-size:18px;max-width:68ch}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 10px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.st{padding:18px 16px 16px;background:var(--soft);border-right:1px solid var(--line);position:relative}
+.st:last-child{border-right:0}
+.st .n{font-family:Spectral,serif;font-size:clamp(34px,5vw,52px);line-height:1;font-weight:600}
+.st .l{font-weight:600;margin-top:6px}.st .d{font-size:14px;color:var(--mut)}
+.st.call{background:var(--acc);color:#fff}.st.call .d{color:#e2e4ff}
+.st.call::after{content:"Best time to call";position:absolute;top:10px;right:12px;font-size:12px;font-weight:600;background:#fff;color:var(--acc);border-radius:20px;padding:2px 8px}
+.pnote{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:18px;padding:10px 0;border-block:1px solid var(--line);margin:26px 0 0;overflow-x:auto}
+nav.scroll a{flex:none;color:var(--acc);text-decoration:none;font-weight:500;font-size:15px}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.why{color:var(--mut);max-width:70ch;margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{display:block}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:1px 8px;margin:2px 4px 0 0;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.hot{color:var(--hot);border-color:currentColor;background:transparent}
+.tag.acc{color:var(--acc);border-color:currentColor;background:transparent}
+.act{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{margin:0 0 6px;font-size:17px}
+.foot{font-size:14px;color:var(--mut);padding-top:20px}
+.foot a{color:var(--acc)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.filters button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="wrap">
+<div class="mast"><span><b>Opening Pipeline</b> · new Chicago kitchens, weekly, for the companies that service them</span><span>Sample issue · Nov 16 – Dec 3, 2026</span></div>
+<p class="sample">Sample issue built from real City of Chicago public records, pulled Dec 5, 2026. Owner phone numbers and emails are not included; public records do not carry them.</p>
+<h1>25 new Chicago kitchens will choose their service contractors in the next few weeks</h1>
+<p class="lede">Every new kitchen signs a recurring hood-cleaning and pest-control contract, and the first company to ask usually keeps it for years. Six kitchens are still under construction, so you can reach them through the contractors named on the permits. Nineteen more were licensed in the last two weeks and are picking vendors now.</p>
+<div class="filters" id="seg" role="group" aria-label="Choose your trade"><button data-s="hood" aria-pressed="true">Hood cleaning edition</button><button data-s="pest" aria-pressed="false">Pest control edition</button></div>
+
+<div class="pipe" aria-label="Contract opportunities this issue">
+ <div class="st call"><div class="n">6</div><div class="l">Kitchens under construction</div><div class="d">Get in before opening day, $35K to $1M builds</div></div>
+ <div class="st"><div class="n">19</div><div class="l">Newly licensed kitchens</div><div class="d">Choosing service contractors this month</div></div>
+ <div class="st"><div class="n">12</div><div class="l">Grocery and convenience</div><div class="d">Lower priority for hood service, relevant for pest control</div></div>
+ <div class="st"><div class="n">2,036</div><div class="l">Renewals removed</div><div class="d">Existing businesses we screened out, so you only see new contracts</div></div>
+</div>
+<p class="pnote">Renewal count covers Nov 1 to Dec 3. Every other figure covers this issue's dates.</p>
+<section id="top5" style="border-bottom:0;padding-bottom:0"><h2>This week's top 5</h2>
+<ol class="lede" style="font-size:16px">
+<li><b>Palacio Banquetes &amp; Catering, Gage Park.</b> New banquet-hall license (Dec 2): a high-volume kitchen. Est. quarterly hood cleaning and monthly pest service.</li>
+<li><b>5947 S Kedzie Ave, Gage Park.</b> $1M new build, likely a drive-through restaurant. Refrigeration and ventilation by Spartan Sheet Metal; months of lead time.</li>
+<li><b>111 S Wacker Dr, Loop.</b> $766K rebuild for a new restaurant tenant. Ventilation by Airtech Heating and Air (708-547-5511).</li>
+<li><b>174 N Michigan Ave, Loop.</b> $680K restaurant buildout, 5,829 sq ft. Ventilation by John's Heating.</li>
+<li><b>Mr Baba's Fish &amp; Chicken, Englewood.</b> New license (Dec 3); heavy fryer use suggests frequent grease service.</li>
+</ol></section>
+<p class="sample">How to read this: a license date is not an opening date, and a permit is not a promise to open. We can't see whether a business has already signed a service contract. Service frequencies are estimates to confirm on site. Contacts are added only when the business publishes them.</p>
+
+<nav class="scroll"><a href="#top5">Top 5</a><a href="#soon">Coming soon</a><a href="#new">Opened this week</a><a href="#grocery">Grocery and convenience</a><a href="#how">How to use this</a></nav>
+
+<section id="soon"><h2>Coming soon: kitchens under construction</h2>
+<p class="why">Building permits issued Nov 16 to Dec 1 whose work descriptions name a restaurant, bar or food-service space. The ventilation and refrigeration contractors are listed because they install the systems you'll service, and they make good referral partners.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Status</th><th>Project</th><th>Value</th><th>Contractors on permit</th><th>Suggested move</th></tr></thead><tbody id="soonT"></tbody></table></div>
+</section>
+
+<section id="new"><h2>Licensed in the last two weeks: kitchens choosing vendors now</h2>
+<p class="why">New Retail Food Establishment licenses issued Nov 23 to Dec 3. Renewals are already removed. Full-kitchen restaurants come first because they need hood cleaning, grease management and pest service from day one.</p>
+<div class="filters" role="group" aria-label="Filter by type"><button data-f="all" aria-pressed="true">All 19</button><button data-f="dine" aria-pressed="false">Full service</button><button data-f="take" aria-pressed="false">Counter service</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Business</th><th>Status</th><th>Neighborhood</th><th>Type</th><th>What the records show</th><th id="fitH">Estimated service need</th></tr></thead><tbody id="newT"></tbody></table></div>
+</section>
+
+<section id="grocery"><h2>Grocery and convenience stores</h2>
+<p class="why">Twelve new licenses for markets, convenience stores and gas-station shops. Few have commercial hoods, but all need pest control.</p>
+<div class="chips" id="groc"></div>
+</section>
+
+<section id="how"><h2>How Opening Pipeline works</h2>
+<div class="grid2">
+<div class="box"><h3>Every Monday, 7 AM</h3><p>This briefing by email, plus a spreadsheet you can load into your CRM, filtered to your service area and your trade.</p></div>
+<div class="box"><h3>Signals combined</h3><p>Construction permits flag kitchens weeks before they get a license. License records confirm the opening. Address history separates real openings from ownership changes, renewals and paperwork.</p></div>
+<div class="box"><h3>What's checked</h3><p>Each record is matched against the city's full license history for its address and business account, so a second location of an established operator is labelled as one.</p></div>
+<div class="box"><h3>Four weeks free, no card</h3><p>The first four issues are free. Nothing renews by itself: after week four we ask whether you want to continue at $99 a month, and you only pay if you say yes. Every email has a one-click unsubscribe.</p></div>
+<div class="box"><h3>Limits</h3><p>Public records show the business name, legal entity and address, not the owner's phone number. Permits show contractors, not the future tenant's brand. We don't guess at either.</p></div>
+</div>
+<p class="foot">Sources: City of Chicago Data Portal, <a href="https://data.cityofchicago.org/resource/r5kz-chrr.json">Business Licenses</a> and <a href="https://data.cityofchicago.org/resource/ydr8-5enu.json">Building Permits</a>, read Dec 5, 2026. Construction costs are as reported on the permits. Individual owners' names are left out on purpose. Hood-cleaning frequencies follow NFPA 96: quarterly for high-volume cooking, semiannual for moderate volume, annual for low volume. Opening Pipeline is a Meridian Venture Labs product, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. Questions or unsubscribe: <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a>.</p>
+</section>
+</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const soon=[
+ ["174 N Michigan Ave, 2nd floor","Proposed opening","Loop","Existing 5,829 sq ft space remodeled into a new restaurant: architectural, electrical and HVAC work. Issued Nov 16.","680,000","General: WF Construction Management · Ventilation: John's Heating · Plumbing: Life Plumbing","Call the ventilation contractor about the hood, and offer an opening-day service contract.",1],
+ ["111 S Wacker Dr, 1st floor","Proposed opening (new tenant)","Loop","Existing restaurant space being demolished and rebuilt for a new tenant. Issued Nov 16.","766,168","General: 41 North Contractors · Ventilation: Airtech Heating and Air (Elmhurst, 708-547-5511, airtechcorp.com) · Expediter: John Lyle & Associates","New tenant in a high-traffic tower. Ask the general contractor for the tenant's operator contact.",1],
+ ["5947 S Kedzie Ave","Proposed opening (new build)","Gage Park","New one-story, 2,174 sq ft building replacing a parking lot. The work description is cut off at “drive”; refrigeration and ventilation contractors suggest a drive-through restaurant. Issued Nov 24.","1,000,000","General: Forticon · Refrigeration and ventilation: Spartan Sheet Metal","New construction with a long lead time. Introduce yourself to Spartan Sheet Metal now.",1],
+ ["180 N Wacker Dr, 1st floor","Renovation of existing business","Loop","Interior remodel of a ground-floor bar. Issued Nov 25.","400,000","General: Cre8ive Vision Group · Refrigeration and ventilation: Air Pro","A large remodel of an existing bar. Ask whether its service contracts are being re-bid.",0],
+ ["907 N Damen Ave","Proposed opening (tenant not named)","West Town","Ground-floor take-out restaurant space altered, with a new front counter. Issued Nov 18.","40,000","General: Joe's Painting & Decorating · Ventilation: Air Temp Heating & Cooling","Smaller job. Fits a starter service plan.",0],
+ ["1582 N Clybourn Ave","Renovation of existing business","Lincoln Park","Restaurant remodel for the same use, with new sushi bars. Owner: Salt and Bitter LLC. Issued Nov 27.","35,000","Ventilation: DVC Heating & Cooling · Plumbing: Total & Plumbing Construction","An existing operator is reinvesting. A good moment to offer a better service contract.",0]];
+document.getElementById('soonT').innerHTML=soon.map(r=>`<tr><td><b>${esc(r[0])}</b>${esc(r[2])}${r[7]?' <span class="tag hot">Large build</span>':''}</td><td><span class="tag ${r[1].startsWith('Renovation')?'':'acc'}">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="num">$${esc(r[4])}</td><td>${esc(r[5])}</td><td class="act">${esc(r[6])}</td></tr>`).join('');
+const NEW=[
+ ["Junior's Mariscos and Grill","Garfield Ridge","dine","Seafood grill with seating. Licensed Nov 23.",""],
+ ["Layered Bliss Bakery","Irving Park","take","Bakery with a dining area. Licensed Nov 23.",""],
+ ["Subway #20264","Near West Side","take","A franchise location. The license is held by an investment company, Rover Investments. Licensed Nov 23.","Multi-unit operator"],
+ ["Djinn Coffee Company","Lincoln Square","take","Second location. The same business account has run a café on Irving Park Rd since 2017. Licensed Nov 23.","Verified: established operator"],
+ ["Taco & Burrito Palace","Avondale","take","Restaurant with a dining area. Licensed Nov 23.",""],
+ ["African Food Palace Chicago","Loop","take","Restaurant with a dining area. Licensed Nov 23.",""],
+ ["Fancy Sandwich","Ashburn","take","Take-out only, no dining area. Licensed Nov 24.",""],
+ ["Bloom Cafe","Albany Park","dine","Café with seating. Licensed Nov 24.",""],
+ ["Chicago City Day School (food service)","Lake View","take","Food service run by a contractor, HC Foods. Licensed Nov 24.","Institutional"],
+ ["Miami Kitchen Cafe","Belmont Cragin","dine","Restaurant with seating. Licensed Nov 24.",""],
+ ["Pazza Pizza","North Center","take","The first food business at this address. Earlier tenants were retail and fitness businesses, so the kitchen is likely a new build. Licensed Nov 25.","Verified: new kitchen"],
+ ["La Ciudad de Piedradura","Archer Heights","dine","Restaurant with seating. Licensed Nov 30.",""],
+ ["Madurai Kitchen","West Ridge","dine","Indian restaurant with seating. Licensed Dec 1.",""],
+ ["Starbucks Block","Loop","take","A café on State St, no dining area. The license is held by Triple Shot Block LLC, not Starbucks itself. Licensed Dec 1.","Multi-unit operator"],
+ ["Noodles Pho U+","Lincoln Park","dine","Pho restaurant with seating on two levels. Licensed Dec 1.",""],
+ ["Holy Bagels Co.","Near North Side","take","Bagel shop and café with a dining area. Licensed Dec 2.",""],
+ ["Palacio Banquetes & Catering","Gage Park","dine","Banquet hall with catering, so a high-volume kitchen. Licensed Dec 2.","Large kitchen"],
+ ["Mr Baba's Fish & Chicken","Englewood","take","Fish and chicken shop, take-out only. Likely heavy fryer use. Licensed Dec 3.","Heavy grease"],
+ ["La Chapincita Restaurant","Albany Park","take","Restaurant with a dining area. Licensed Dec 3.",""]];
+const TYPE={dine:"Full service, with seating",take:"Counter service"};
+let SEG='hood';
+const st=r=>/second location/i.test(r[3])?'Additional location':/first food business/i.test(r[3])?'Confirmed new opening (new kitchen)':/investment company|Triple Shot/i.test(r[3])?'New license, multi-unit operator':'New license (prior tenant not checked)';
+const fit=r=>{if(SEG==='pest')return /Bakery|Bagel|Palace|Kitchen|Mariscos|Fish/.test(r[0])||r[2]==='dine'?'Est. monthly service; food storage and prep areas':'Est. monthly service';
+ if(/Banquet|Heavy grease/.test(r[4]+r[3]))return '<b>Est. quarterly</b>high-volume cooking; confirm on site';
+ if(r[2]==='dine')return '<b>Est. semiannual</b>moderate volume; quarterly if charbroiling; confirm on site';
+ if(/Coffee|Starbucks|Bagel|Bakery/.test(r[0]))return 'Estimate: may have no hood or low volume; confirm';
+ return '<b>Est. semiannual</b>if fryers or grill; confirm on site';};
+const tb=document.getElementById('newT');
+const draw=f=>{tb.innerHTML=NEW.filter(r=>f==='all'||r[2]===f).sort((a,b)=>(a[2]==='dine'?0:1)-(b[2]==='dine'?0:1)).map(r=>`<tr><td><b>${esc(r[0])}</b>${r[4]?`<span class="tag ${r[4].startsWith('Verified')?'acc':'hot'}">${esc(r[4])}</span>`:''}</td><td>${esc(st(r))}</td><td>${esc(r[1])}</td><td>${TYPE[r[2]]}</td><td>${esc(r[3])}</td><td>${fit(r)}</td></tr>`).join('')};
+draw('all');
+document.querySelector('.filters:not(#seg)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.filters:not(#seg) button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)});
+const G=["Six Brothers Food Mart · Washington Heights","Red Store Market · North Lawndale","Daddy Food · Austin","Sky Mart & Tobacco · New City","Izaan Myanmar Grocery · West Ridge","McLovin Mini Mart · Austin","NK Rohingya Mini Mart · West Ridge","7 Oceans Sale Market · Humboldt Park","Wow Mart · Chicago Lawn","A & R 452 Gas · Roseland","Shell · Edgewater","Shell · Lincoln Square"];
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));SEG=b.dataset.s;document.getElementById('grocery').hidden=SEG==='hood';draw(document.querySelector('.filters:not(#seg) [aria-pressed=true]').dataset.f)});
+document.getElementById('grocery').hidden=true;
+document.getElementById('groc').innerHTML=G.map(g=>`<span class="tag">${esc(g)}</span>`).join('');
+}
+</script></body></html>
