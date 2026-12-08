@@ -3,7 +3,7 @@
 Runs weekly in GitHub Actions. Standard library only. If the city API fails, the old page
 is left untouched and the job fails (so GitHub emails an alert).
 """
-import json, html, time, datetime as dt, pathlib, urllib.parse, urllib.request
+import json, html, re, time, datetime as dt, pathlib, urllib.parse, urllib.request
 
 URL = "https://data.cityofchicago.org/resource/r5kz-chrr.json"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "chicago" / "new-restaurants" / "index.html"
@@ -22,6 +22,21 @@ def get(params):
             time.sleep(10 * 2 ** i)
 
 
+NOT_RESTAURANT = re.compile(r"\b(shell|bp|mobil|citgo|marathon|speedway|gas|fuel|convenience|food mart|mini mart|mart|liquors?|pharmacy|walgreens|cvs|7-eleven|dollar|tobacco|smoke|vape|grocery|groceries|supermarket|market)\b", re.I)
+
+
+def tc(s):
+    out = []
+    for w in s.split():
+        if w[:1].isdigit():
+            out.append(w.lower())
+        elif w.upper() in ("LLC", "INC", "INC.", "BBQ", "USA"):
+            out.append(w.upper().replace("INC", "Inc"))
+        else:
+            out.append(w[:1].upper() + w[1:].lower())
+    return " ".join(out)
+
+
 def main():
     today = dt.date.today()
     since = today - dt.timedelta(days=DAYS)
@@ -31,12 +46,12 @@ def main():
         "$order": "date_issued DESC", "$limit": 500})
     seen, items = set(), []
     for r in rows:
-        name = (r.get("doing_business_as_name") or r.get("legal_name") or "").strip().title()
-        addr = (r.get("address") or "").strip().title()
-        if not name or (name, addr) in seen:
+        name = tc((r.get("doing_business_as_name") or r.get("legal_name") or "").strip())
+        addr = tc((r.get("address") or "").strip())
+        if not name or (name, addr) in seen or NOT_RESTAURANT.search(name):
             continue
         seen.add((name, addr))
-        items.append((r["date_issued"][:10], name, addr, (r.get("community_area_name") or "").title()))
+        items.append((r["date_issued"][:10], name, addr, tc(r.get("community_area_name") or "")))
     if not items:
         raise SystemExit("no rows returned; keeping the existing page")
     weeks = {}
