@@ -1,0 +1,23 @@
+name: weekly-openings-page
+on:
+  schedule:
+    - cron: "30 12 * * 1"   # Mondays 12:30 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: openings-page
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/build_openings.py
+      - run: |
+          git config user.name "collector-bot"
+          git config user.email "collector-bot@users.noreply.github.com"
+          git add chicago/new-restaurants/index.html
+          git diff --cached --quiet || (git commit -m "Update Chicago new restaurants page" && git push)
