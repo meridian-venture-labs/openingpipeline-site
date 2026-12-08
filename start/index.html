@@ -35,4 +35,14 @@ footer a,a{color:var(--acc)}
 <p class="note">Who it's for: kitchen exhaust hood cleaning, pest control, kitchen equipment, linen and uniform, and POS companies selling to Chicago restaurants. <a href="/sample.html">See a sample issue</a>.</p>
 <p class="note">Associations and partners: see <a href="/members/">member benefit and referral terms</a>.</p>
 <footer>Opening Pipeline, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. Questions: <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a>. Every email has a one-click unsubscribe link. Sources: City of Chicago Data Portal.</footer>
-</div></body></html>
+</div>
+<script>
+document.querySelectorAll('form.su').forEach(function(f){f.addEventListener('submit',async function(e){
+e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+try{var r=await fetch(f.action,{method:'POST',body:new FormData(f)});var j=await r.json();
+var p=document.createElement('p');p.style.cssText='font-weight:600;margin-top:12px';
+p.textContent=j.success?'Almost done: check your inbox and click the confirmation link in the email from Opening Pipeline.':(j.message||'Please check the email address and try again.');
+if(j.success){f.replaceWith(p)}else{f.after(p);b.disabled=false;b.textContent='Try again'}
+}catch(x){f.submit()}})});
+</script>
+</body></html>
