@@ -33,4 +33,14 @@ footer a,a{color:var(--acc)}
 <p>No card. After 4 issues we ask if you want to keep it at $99/month. If you don't answer, it simply stops and you keep the free list.</p>
 <form class="su" method="POST" action="https://8c6788ed.sibforms.com/serve/MUIFAPrLUgdmaUIabIsYaEW0NZrhXp4QoHIjLTswraRoTNFjSEEGi1bHbDi2rKlj1a5Vgmas4JlBmyBUeSko-A1aAWEUYc4wgmJAoGwo8GUr1fkIX9XRRQe5mzNa6dqRghyJpt28W6hFIYxhxL5FAFsTIFsBmq2Xg1rjX0Mg6yU1bAuGcUeAwfKmqDma3CEZL345m0v1fz-KDdyG-A=="><input type="email" name="EMAIL" required placeholder="Work email" autocomplete="email" aria-label="Work email"><input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="en"><button type="submit">Start my 4 free weeks</button></form>
 <footer>Opening Pipeline, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. Questions: <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a>. Every email has a one-click unsubscribe link. Sources: City of Chicago Data Portal.</footer>
-</div></body></html>
+</div>
+<script>
+document.querySelectorAll('form.su').forEach(function(f){f.addEventListener('submit',async function(e){
+e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+try{var r=await fetch(f.action,{method:'POST',body:new FormData(f)});var j=await r.json();
+var p=document.createElement('p');p.style.cssText='font-weight:600;margin-top:12px';
+p.textContent=j.success?'Almost done: check your inbox and click the confirmation link in the email from Opening Pipeline.':(j.message||'Please check the email address and try again.');
+if(j.success){f.replaceWith(p)}else{f.after(p);b.disabled=false;b.textContent='Try again'}
+}catch(x){f.submit()}})});
+</script>
+</body></html>
