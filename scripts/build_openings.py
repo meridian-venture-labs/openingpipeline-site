@@ -6,12 +6,13 @@ is left untouched and the job fails (so GitHub emails an alert).
 import json, html, re, time, datetime as dt, pathlib, urllib.parse, urllib.request
 
 URL = "https://data.cityofchicago.org/resource/r5kz-chrr.json"
+INSPECT_URL = "https://data.cityofchicago.org/resource/4ijn-s7e5.json"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "chicago" / "new-restaurants" / "index.html"
 DAYS = 28
 
 
-def get(params):
-    full = URL + "?" + urllib.parse.urlencode(params)
+def get(params, url=URL):
+    full = url + "?" + urllib.parse.urlencode(params)
     for i in range(6):
         try:
             with urllib.request.urlopen(full, timeout=60) as r:
@@ -37,6 +38,26 @@ def tc(s):
     return " ".join(out)
 
 
+def opening_soon(since, licensed):
+    """Restaurants that passed a pre-opening (License) inspection. Optional: on any error the page is built without it."""
+    try:
+        rows = get({"$select": "dba_name,address,inspection_date,results",
+                    "$where": f"inspection_type like 'License%' AND results like 'Pass%' AND upper(facility_type) in"
+                              f"('RESTAURANT','BAKERY','COFFEE SHOP','TAVERN','CATERING') AND inspection_date >= '{since}T00:00:00'",
+                    "$order": "inspection_date DESC", "$limit": 300}, INSPECT_URL)
+    except Exception as ex:
+        print(f"opening-soon section skipped: {type(ex).__name__}")
+        return []
+    out, seen = [], set(licensed)
+    for r in rows:
+        nm, a = tc((r.get("dba_name") or "").strip()), tc((r.get("address") or "").strip())
+        if not nm or (nm.upper(), a.upper()) in seen or NOT_RESTAURANT.search(nm):
+            continue
+        seen.add((nm.upper(), a.upper()))
+        out.append((dt.date.fromisoformat(r["inspection_date"][:10]), nm, a))
+    return out
+
+
 def main():
     today = dt.date.today()
     since = today - dt.timedelta(days=DAYS)
@@ -54,6 +75,7 @@ def main():
         items.append((r["date_issued"][:10], name, addr, tc(r.get("community_area_name") or "")))
     if not items:
         raise SystemExit("no rows returned; keeping the existing page")
+    soon = opening_soon(since, {(n.upper(), a.upper()) for _, n, a, _ in items})
     weeks = {}
     for d, n, a, c in items:
         day = dt.date.fromisoformat(d)
@@ -67,6 +89,12 @@ def main():
         sections.append(f"<h2>Week of {monday:%B %d, %Y} <small>({len(weeks[monday])})</small></h2>"
                         f"<table><tr><th>Business</th><th>Address</th><th>Area</th><th>Licensed</th></tr>{rs}</table>")
     n = len(items)
+    if soon:
+        rs = "".join(f"<tr><td>{e(nm)}</td><td>{e(a)}</td><td>{day:%b %d}</td></tr>" for day, nm, a in soon)
+        sections.insert(0, f"<h2>Opening soon <small>({len(soon)})</small></h2><p>These kitchens passed the city's "
+                        "pre-opening health inspection in the last {DAYS} days but don't have a new food license on this page yet. "
+                        "That usually means opening is close.</p>"
+                        f"<table><tr><th>Business</th><th>Address</th><th>Passed</th></tr>{rs}</table>".replace("{DAYS}", str(DAYS)))
     page = TEMPLATE.format(n=n, days=DAYS, updated=f"{today:%B %d, %Y}", sections="".join(sections),
                            year=today.year, month=f"{today:%B %Y}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -78,7 +106,7 @@ TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head><script async src="https://www.googletagmanager.com/gtag/js?id=AW-18623498732"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-18623498732');</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New Restaurants in Chicago This Week ({month}) · Opening Pipeline</title>
+<title>New Restaurants in Chicago This Week and Opening Soon ({month}) · Opening Pipeline</title>
 <meta name="description" content="{n} new Chicago restaurants and food businesses licensed in the last {days} days, from City of Chicago records. Updated every week.">
 <link rel="canonical" href="https://openingpipeline.com/chicago/new-restaurants/">
 <style>
@@ -102,7 +130,7 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-s
 {sections}
 <div class="cta"><b>Want these before they open?</b> Building permits show new kitchens weeks before the license. <a href="/start/?utm_source=seo&utm_medium=organic&utm_campaign=chi_new_restaurants_bottom">Start the full briefing free for 4 weeks</a>. Or <a href="/report/?utm_source=seo&utm_medium=organic&utm_campaign=chi_new_restaurants_report">get a free growth report for your territory</a>.</div>
 <p>Guides: <a href="/chicago/new-restaurant-sales-leads/">New restaurant sales leads in Chicago</a> · <a href="/chicago/commercial-kitchen-cleaning-contracts/">Kitchen cleaning contracts</a> · <a href="/chicago/restaurant-pest-control-customers/">Restaurant pest control customers</a> · <a href="/chicago/grease-trap-cleaning-business/">Grease trap business</a></p>
-<footer>Source: City of Chicago Data Portal, business licenses (retail food establishments, new issues). Listing a business does not mean it is open yet or that any service contract is available. Opening Pipeline, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a></footer>
+<footer>Source: City of Chicago Data Portal, business licenses (retail food establishments, new issues) and food inspections (pre-opening license inspections). Listing a business does not mean it is open yet or that any service contract is available. Opening Pipeline, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a></footer>
 </div><script data-goatcounter="https://openingpipeline.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 """
 
