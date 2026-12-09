@@ -101,6 +101,7 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-s
 <a class="btn" href="/start/?utm_source=seo&utm_medium=organic&utm_campaign=chi_new_restaurants">Get the free weekly list</a></div>
 {sections}
 <div class="cta"><b>Want these before they open?</b> Building permits show new kitchens weeks before the license. <a href="/start/?utm_source=seo&utm_medium=organic&utm_campaign=chi_new_restaurants_bottom">Start the full briefing free for 4 weeks</a>. Or <a href="/report/?utm_source=seo&utm_medium=organic&utm_campaign=chi_new_restaurants_report">get a free growth report for your territory</a>.</div>
+<p>Guides: <a href="/chicago/new-restaurant-sales-leads/">New restaurant sales leads in Chicago</a> · <a href="/chicago/commercial-kitchen-cleaning-contracts/">Kitchen cleaning contracts</a> · <a href="/chicago/restaurant-pest-control-customers/">Restaurant pest control customers</a> · <a href="/chicago/grease-trap-cleaning-business/">Grease trap business</a></p>
 <footer>Source: City of Chicago Data Portal, business licenses (retail food establishments, new issues). Listing a business does not mean it is open yet or that any service contract is available. Opening Pipeline, 6547 N Academy Blvd #1240, Colorado Springs, CO 80918. <a href="mailto:hello@openingpipeline.com">hello@openingpipeline.com</a></footer>
 </div></body></html>
 """
